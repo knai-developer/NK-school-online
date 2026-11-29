@@ -144,6 +144,8 @@
         .tab-btn:hover { background: rgba(167,139,250,.15); border-color: rgba(167,139,250,.35); color: #fff; }
         .tab-btn[aria-selected="true"] { background: rgba(124,58,237,.35); border-color: var(--violet); color: #fff; }
         .tab-btn .n { margin-left: .35rem; font-size: .72rem; opacity: .7; }
+        .tabs.subtabs { margin-top: .5rem; margin-bottom: 1.75rem; }
+        .subtabs .tab-btn { font-size: .8rem; padding: .45rem .95rem; }
 
         .proj-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 1rem; }
         .proj-card { display: block; width: 100%; text-align: left; color: inherit; cursor: pointer; border-radius: 14px; overflow: hidden; transition: transform .35s ease, box-shadow .35s ease, border-color .35s ease; font: inherit; }
@@ -152,6 +154,8 @@
         .proj-card img { width: 100%; height: 100%; object-fit: cover; object-position: top; transition: transform .5s ease; }
         .proj-card:hover img { transform: scale(1.05); }
         .proj-card .cap { display: block; padding: .75rem .9rem; font-size: .88rem; color: #d6d4e6; }
+        .proj-card .pdf-thumb { display: flex; align-items: center; justify-content: center; width: 100%; height: 100%; background: linear-gradient(135deg, rgba(124,58,237,.24), rgba(37,211,102,.12)); }
+        .proj-card .pdf-thumb b { font-size: 1.4rem; letter-spacing: .12em; color: var(--violet-soft); }
         .badge { position: absolute; top: .55rem; right: .55rem; padding: .15rem .5rem; border-radius: 6px; font-size: .68rem; font-weight: 700; letter-spacing: .06em; color: #fff; background: rgba(124,58,237,.9); }
         .group-title { display: flex; align-items: center; gap: .55rem; font-size: 1.05rem; font-weight: 600; color: #c7d2fe; margin: 2rem 0 1rem; }
         .group-title::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: #818cf8; }
@@ -702,6 +706,24 @@
                 ]
             },
             {
+                id: 'activities', label: 'Activities Sheet',
+                desc: 'Subject-wise activity sheets for practice, drawing aur homework.',
+                subtabs: [
+                    { id: 'islamiat-activity', label: 'Islamiat Activity', groups: [{ title: '', items: [] }] },
+                    { id: 'urdu-activity', label: 'Urdu Activity', groups: [{ title: '', items: [] }] },
+                    { id: 'english-activity', label: 'English Activity', groups: [{ title: '', items: [
+                        { src: 'english-activity-thumb.webp', pdf: 'english-activity.pdf', title: 'English Activity — Page 1', feat: true }
+                    ] }] },
+                    { id: 'drawing-activity', label: 'Drawing Activity', groups: [{ title: '', items: [
+                        { src: 'drawing-activity-thumb.webp', pdf: 'drawing-activity.pdf', title: 'Drawing Activity — Page 1', feat: true }
+                    ] }] },
+                    { id: 'math-activity', label: 'Math Activity', groups: [{ title: '', items: [
+                        { src: 'math-activity1.png', title: 'Math Activity 1', feat: true },
+                        { src: 'math-activity2-thumb.webp', pdf: 'math-activity2.pdf', title: 'Math Activity 2 — Page 1', feat: true }
+                    ] }] }
+                ]
+            },
+            {
                 id: 'socialmedia', label: 'Social Media', type: 'posts',
                 desc: 'Creative posts designed for school social media pages.',
                 posts: [
@@ -753,6 +775,9 @@
 
         function esc(s) {
             return String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+        }
+        function pdfURL(src) {
+            return String(src).split('#')[0] + '#zoom=25';
         }
 
         /* ---------------- Mobile menu ---------------- */
@@ -811,14 +836,15 @@
             modalImg.alt = item.title;
             modalCaption.textContent = item.title;
             modalCount.textContent = modalList.length > 1 ? (modalIndex + 1) + ' / ' + modalList.length : '';
-            if (item.pdf) { modalPdf.href = item.pdf; modalPdf.hidden = false; } else { modalPdf.hidden = true; }
+            if (item.pdf) { modalPdf.href = pdfURL(item.pdf); modalPdf.hidden = false; } else { modalPdf.hidden = true; }
             const multi = modalList.length > 1;
             modalPrev.hidden = !multi;
             modalNext.hidden = !multi;
         }
         function openModal(list, index) {
-            modalList = list;
-            modalIndex = index;
+            const viewable = list.map((item, i) => ({ item, i })).filter(x => x.item.src);
+            modalList = viewable.map(x => x.item);
+            modalIndex = Math.max(0, viewable.findIndex(x => x.i === index));
             lastFocus = document.activeElement;
             showModalItem();
             modal.hidden = false;
@@ -866,17 +892,21 @@
         const tabsEl = $('#projectTabs');
         const panel = $('#projectPanel');
         let viewList = [];
+        let activeSubtab = 'islamiat-activity';
 
         function countItems(cat) {
+            if (cat.subtabs) return cat.subtabs.reduce((n, s) => n + s.groups.reduce((m, g) => m + g.items.length, 0), 0) || cat.subtabs.length;
             return cat.type === 'posts' ? cat.posts.length : cat.groups.reduce((n, g) => n + g.items.length, 0);
         }
         function reg(item) { viewList.push(item); return viewList.length - 1; }
 
         function cardHTML(item) {
             const i = reg(item);
+            const thumb = item.src
+                ? '<img src="' + esc(item.src) + '" alt="' + esc(item.title) + '" loading="lazy" decoding="async">'
+                : '<span class="pdf-thumb"><b>PDF</b></span>';
             return '<button type="button" class="proj-card glass reveal" data-i="' + i + '" aria-label="View ' + esc(item.title) + '">' +
-                '<span class="thumb"><img src="' + esc(item.src) + '" alt="' + esc(item.title) + '" loading="lazy" decoding="async">' +
-                (item.pdf ? '<span class="badge">PDF</span>' : '') + '</span>' +
+                '<span class="thumb">' + thumb + (item.pdf ? '<span class="badge">PDF</span>' : '') + '</span>' +
                 '<span class="cap">' + esc(item.title) + '</span></button>';
         }
         function postHTML(p) {
@@ -916,15 +946,28 @@
                         body = '<div class="grid grid-cols-1 md:grid-cols-2 gap-6">' + cat.posts.map(postHTML).join('') + '</div>';
                     } else {
                         const feats = [];
-                        cat.groups.forEach(g => g.items.forEach(it => { if (it.feat) feats.push(it); }));
-                        body = '<div class="proj-grid">' + feats.map(cardHTML).join('') + '</div>';
+                        (cat.subtabs || cat.groups).forEach(x => x.groups ? x.groups.forEach(g => g.items.forEach(it => { if (it.feat) feats.push(it); })) : x.items.forEach(it => { if (it.feat) feats.push(it); }));
+                        body = feats.length ? '<div class="proj-grid">' + feats.map(cardHTML).join('') + '</div>' :
+                            '<p class="muted text-sm">' + (cat.subtabs ? cat.subtabs.map(s => esc(s.label)).join(' &middot; ') : '') + '</p>';
                     }
                     return '<div>' + head + body + '</div>';
                 }).join('') + '</div>';
             } else {
                 const cat = CATEGORIES.find(c => c.id === tab);
                 html = '<div class="cat-head"><div><h3>' + esc(cat.label) + '</h3><p class="muted text-sm mt-1">' + esc(cat.desc) + '</p></div></div>';
-                if (cat.type === 'posts') {
+                if (cat.subtabs) {
+                    const sub = cat.subtabs.find(s => s.id === activeSubtab) || cat.subtabs[0];
+                    html += '<div class="tabs subtabs" role="tablist" aria-label="Activity sheets">' + cat.subtabs.map(s =>
+                        '<button type="button" role="tab" class="tab-btn" id="subtab-' + s.id + '" data-subtab="' + s.id + '" aria-selected="' + (s.id === sub.id) + '" aria-controls="projectPanel" tabindex="' + (s.id === sub.id ? 0 : -1) + '">' + esc(s.label) + '</button>'
+                    ).join('') + '</div>';
+                    sub.groups.forEach(g => {
+                        if (g.title) html += '<h4 class="group-title">' + esc(g.title) + '</h4>';
+                        html += '<div class="proj-grid">' + g.items.map(cardHTML).join('') + '</div>';
+                    });
+                    if (!sub.groups.some(g => g.items.length)) {
+                        html += '<div class="glass rounded-2xl p-8 text-center muted">Is activity ke liye sheets jald add ki jayengi.</div>';
+                    }
+                } else if (cat.type === 'posts') {
                     html += '<div class="grid grid-cols-1 md:grid-cols-2 gap-6">' + cat.posts.map(postHTML).join('') + '</div>';
                 } else {
                     cat.groups.forEach(g => {
@@ -958,10 +1001,29 @@
             e.preventDefault();
         });
         panel.addEventListener('click', e => {
+            const s = e.target.closest('[data-subtab]');
+            if (s) { activeSubtab = s.dataset.subtab; renderView('activities'); const el = $('#subtab-' + activeSubtab, panel); if (el) el.focus(); return; }
             const go = e.target.closest('[data-go]');
             if (go) { switchTab(go.dataset.go); $('#projects').scrollIntoView(); return; }
             const c = e.target.closest('[data-i]');
-            if (c) openModal(viewList, Number(c.dataset.i));
+            if (c) {
+                const item = viewList[Number(c.dataset.i)];
+                if (item && item.pdf && !item.src) { window.open(pdfURL(item.pdf), '_blank', 'noopener,noreferrer'); return; }
+                openModal(viewList, Number(c.dataset.i));
+            }
+        });
+        panel.addEventListener('keydown', e => {
+            if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+            const s = e.target.closest('[data-subtab]');
+            if (!s) return;
+            const list = $$('[data-subtab]', panel);
+            const i = list.indexOf(s);
+            const n = list[(i + (e.key === 'ArrowRight' ? 1 : -1) + list.length) % list.length];
+            activeSubtab = n.dataset.subtab;
+            renderView('activities');
+            const el = $('#subtab-' + activeSubtab, panel);
+            if (el) el.focus();
+            e.preventDefault();
         });
 
         switchTab('all');
