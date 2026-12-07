@@ -636,15 +636,40 @@
         ---------------------------------------------------------------- */
         const CATEGORIES = [
             {
-                id: 'vacation', label: 'Vacation Homework',
-                desc: 'Comprehensive vacation homework booklets designed for students to stay engaged during breaks.',
+                id: 'activities', label: 'Activities Sheet',
+                desc: 'Subject-wise activity sheets for practice, drawing aur homework.',
+                subtabs: [
+                    { id: 'islamiat-activity', label: 'Islamiat Activity', groups: [{ title: '', items: [
+                        { src: 'Kalma.png', pdf: 'kalma.pdf', title: 'Kalma — Islamiat Activity', feat: true }
+                    ] }] },
+                    { id: 'urdu-activity', label: 'Urdu Activity', groups: [{ title: '', items: [] }] },
+                    { id: 'english-activity', label: 'English Activity', groups: [{ title: '', items: [
+                        { src: 'english-activity-thumb.webp', pdf: 'english-activity.pdf', title: 'English Activity — Page 1', feat: true }
+                    ] }] },
+                    { id: 'drawing-activity', label: 'Drawing Activity', groups: [{ title: '', items: [
+                        { src: 'drawing-activity-thumb.webp', pdf: 'drawing-activity.pdf', title: 'Drawing Activity — Page 1', feat: true }
+                    ] }] },
+                    { id: 'math-activity', label: 'Math Activity', groups: [{ title: '', items: [
+                        { src: 'math-activity1.png', title: 'Math Activity 1', feat: true },
+                        { src: 'math-activity2-thumb.webp', pdf: 'math-activity2.pdf', title: 'Math Activity 2 — Page 1', feat: true }
+                    ] }] }
+                ]
+            },
+            {
+                id: 'paper', label: 'Papers',
+                desc: 'Subject-wise exam papers for Classes 1, 2 & 8 plus KG & Math papers — English, Computer, Chemistry, Math & Urdu, all print-ready.',
                 groups: [
-                    { title: 'Grade 6', items: [
-                        { src: 'Grade_6.webp', title: 'Vacation Homework — Grade 6', feat: true }
-                    ]},
-                    { title: 'Grade 7', items: [
-                        { src: 'Grade_7.webp', title: 'Vacation Homework — Grade 7', feat: true }
-                    ]}
+                    { title: 'English Paper 2', items: [1,2,3,4].map(n => ({ src: 'eng-pp2-' + n + '.webp', title: 'English Paper 2 — Page ' + n, feat: n === 1 })) },
+                    { title: 'Math Paper 1',    items: [1,2,3].map(n => ({ src: 'math-pp1-' + n + '.webp', title: 'Math Paper 1 — Page ' + n, feat: n === 1 })) },
+                    { title: 'Math Paper 2',    items: [1,2,3,4].map(n => ({ src: 'math-pp2-' + n + '.webp', title: 'Math Paper 2 — Page ' + n })) },
+                    { title: 'Urdu KG1',        items: [1,2].map(n => ({ src: 'urdu-kg1-' + n + '.webp', title: 'Urdu KG1 — Page ' + n })) },
+                    { title: 'Urdu KG2',        items: [1,2,3,4].map(n => ({ src: 'urdu-kg2-' + n + '.webp', title: 'Urdu KG2 — Page ' + n, feat: n === 1 })) },
+                    { title: 'Class 1 — English',  items: [1,2,3,4].map(n => ({ src: 'class-1-eng-' + n + '.webp', title: 'Class 1 English — Page ' + n, feat: n === 1 })) },
+                    { title: 'Class 1 — Computer', items: [1,2].map(n => ({ src: 'class-1-computer-' + n + '.webp', title: 'Class 1 Computer — Page ' + n, feat: n === 1 })) },
+                    { title: 'Class 2 — English',  items: [1,2,3,4].map(n => ({ src: 'class-2-eng-' + n + '.webp', title: 'Class 2 English — Page ' + n, feat: n === 1 })) },
+                    { title: 'Class 2 — Computer', items: [1,2].map(n => ({ src: 'class-2-computer-' + n + '.webp', title: 'Class 2 Computer — Page ' + n, feat: n === 1 })) },
+                    { title: 'Class 8 — Chemistry', items: [1,2].map(n => ({ src: 'class-8-chemistry-' + n + '.webp', title: 'Class 8 Chemistry — Page ' + n, feat: n === 1 })) },
+                    { title: 'Class 8 — Computer', items: [1,2].map(n => ({ src: 'class-8-computer-' + n + '.webp', title: 'Class 8 Computer — Page ' + n, feat: n === 1 })) }
                 ]
             },
             {
@@ -671,20 +696,15 @@
                 ]
             },
             {
-                id: 'paper', label: 'Papers',
-                desc: 'Subject-wise exam papers for Classes 1, 2 & 8 plus KG & Math papers — English, Computer, Chemistry, Math & Urdu, all print-ready.',
+                id: 'vacation', label: 'Vacation Homework',
+                desc: 'Comprehensive vacation homework booklets designed for students to stay engaged during breaks.',
                 groups: [
-                    { title: 'English Paper 2', items: [1,2,3,4].map(n => ({ src: 'eng-pp2-' + n + '.webp', title: 'English Paper 2 — Page ' + n, feat: n === 1 })) },
-                    { title: 'Math Paper 1',    items: [1,2,3].map(n => ({ src: 'math-pp1-' + n + '.webp', title: 'Math Paper 1 — Page ' + n, feat: n === 1 })) },
-                    { title: 'Math Paper 2',    items: [1,2,3,4].map(n => ({ src: 'math-pp2-' + n + '.webp', title: 'Math Paper 2 — Page ' + n })) },
-                    { title: 'Urdu KG1',        items: [1,2].map(n => ({ src: 'urdu-kg1-' + n + '.webp', title: 'Urdu KG1 — Page ' + n })) },
-                    { title: 'Urdu KG2',        items: [1,2,3,4].map(n => ({ src: 'urdu-kg2-' + n + '.webp', title: 'Urdu KG2 — Page ' + n, feat: n === 1 })) },
-                    { title: 'Class 1 — English',  items: [1,2,3,4].map(n => ({ src: 'class-1-eng-' + n + '.webp', title: 'Class 1 English — Page ' + n, feat: n === 1 })) },
-                    { title: 'Class 1 — Computer', items: [1,2].map(n => ({ src: 'class-1-computer-' + n + '.webp', title: 'Class 1 Computer — Page ' + n, feat: n === 1 })) },
-                    { title: 'Class 2 — English',  items: [1,2,3,4].map(n => ({ src: 'class-2-eng-' + n + '.webp', title: 'Class 2 English — Page ' + n, feat: n === 1 })) },
-                    { title: 'Class 2 — Computer', items: [1,2].map(n => ({ src: 'class-2-computer-' + n + '.webp', title: 'Class 2 Computer — Page ' + n, feat: n === 1 })) },
-                    { title: 'Class 8 — Chemistry', items: [1,2].map(n => ({ src: 'class-8-chemistry-' + n + '.webp', title: 'Class 8 Chemistry — Page ' + n, feat: n === 1 })) },
-                    { title: 'Class 8 — Computer', items: [1,2].map(n => ({ src: 'class-8-computer-' + n + '.webp', title: 'Class 8 Computer — Page ' + n, feat: n === 1 })) }
+                    { title: 'Grade 6', items: [
+                        { src: 'Grade_6.webp', title: 'Vacation Homework — Grade 6', feat: true }
+                    ]},
+                    { title: 'Grade 7', items: [
+                        { src: 'Grade_7.webp', title: 'Vacation Homework — Grade 7', feat: true }
+                    ]}
                 ]
             },
             {
@@ -706,26 +726,6 @@
                 ]
             },
             {
-                id: 'activities', label: 'Activities Sheet',
-                desc: 'Subject-wise activity sheets for practice, drawing aur homework.',
-                subtabs: [
-                    { id: 'islamiat-activity', label: 'Islamiat Activity', groups: [{ title: '', items: [
-                        { src: 'Kalma.png', pdf: 'kalma.pdf', title: 'Kalma — Islamiat Activity', feat: true }
-                    ] }] },
-                    { id: 'urdu-activity', label: 'Urdu Activity', groups: [{ title: '', items: [] }] },
-                    { id: 'english-activity', label: 'English Activity', groups: [{ title: '', items: [
-                        { src: 'english-activity-thumb.webp', pdf: 'english-activity.pdf', title: 'English Activity — Page 1', feat: true }
-                    ] }] },
-                    { id: 'drawing-activity', label: 'Drawing Activity', groups: [{ title: '', items: [
-                        { src: 'drawing-activity-thumb.webp', pdf: 'drawing-activity.pdf', title: 'Drawing Activity — Page 1', feat: true }
-                    ] }] },
-                    { id: 'math-activity', label: 'Math Activity', groups: [{ title: '', items: [
-                        { src: 'math-activity1.png', title: 'Math Activity 1', feat: true },
-                        { src: 'math-activity2-thumb.webp', pdf: 'math-activity2.pdf', title: 'Math Activity 2 — Page 1', feat: true }
-                    ] }] }
-                ]
-            },
-            {
                 id: 'socialmedia', label: 'Social Media', type: 'posts',
                 desc: 'Creative posts designed for school social media pages.',
                 posts: [
@@ -743,6 +743,7 @@
                       caption: 'Professional school ad design made for social media pages.' }
                 ]
             }
+        
         ];
 
         const SYLLABUS = [
